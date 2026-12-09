@@ -1,27 +1,23 @@
 class Solution {
-    public int calPoints(String[] s) {
-        int n = s.length;
-        int[] ans = new int[n];
-        int length = 0;
-        for(int i = 0 ; i < n ; i++){
-            String a = s[i];
-            if(a.equals("C")) length--;
-            else if(a.equals("D")){
-                ans[length] = ans[length-1]*2;
-                length++;
+    public int calPoints(String[] se) {
+        Stack<Integer> st = new Stack<>();
+        for(int i = 0 ; i < se.length ; i++){
+            String s = se[i];
+            if(s.equals("C")) st.pop();
+            else if(s.equals("D")){
+                st.push(st.peek()*2);
             }
-            else if(a.equals("+")){
-                ans[length] = ans[length-1] + ans[length-2];
-                length++;
+            else if(s.equals("+")){
+                int a = st.pop();
+                int b = st.peek();
+                st.push(a);
+                st.push(a+b);
             }
-            else{
-                ans[length] = Integer.parseInt(a);
-                length++;
-            }
+            else st.push(Integer.parseInt(s));
         }
         int sum = 0;
-        for(int i = 0 ; i < length ; i++){
-            sum += ans[i];
+        while(!st.isEmpty()){
+            sum += st.pop();
         }
         return sum;
     }
